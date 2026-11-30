@@ -205,28 +205,6 @@ footer a{color:#A99B89;text-decoration:none;}
 header.hero .bildband{margin:48px 0 0;box-shadow:0 14px 40px rgba(0,0,0,.45);}
 @media (max-width:760px){ .bildband{margin-bottom:28px;border-radius:12px;}
   .bildband img{aspect-ratio:16/10;} }
-
-/* ---------- Popup ---------- */
-.popup{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;
-  padding:20px;background:rgba(28,23,19,.72);backdrop-filter:blur(4px);}
-.popup.offen{display:flex;animation:pe .35s ease;}
-@keyframes pe{from{opacity:0}to{opacity:1}}
-.popup .box{position:relative;background:var(--creme);border-radius:18px;max-width:520px;
-  width:100%;max-height:calc(100vh - 40px);overflow-y:auto;
-  box-shadow:0 24px 70px rgba(0,0,0,.45);}
-.popup .box img{width:100%;aspect-ratio:16/8;object-fit:cover;display:block;}
-.popup .inh{padding:28px 32px 32px;}
-.popup .marke{margin-bottom:10px;}
-.popup h2{font-size:30px;margin-bottom:12px;max-width:none;}
-.popup p{font-size:16px;margin-bottom:12px;}
-.popup .preis{font-family:var(--serif);font-weight:700;font-size:19px;margin:16px 0 0;}
-.popup .preis span{font-family:var(--sans);font-weight:400;font-size:14px;color:var(--grau);}
-.popup .knopfzeile{margin-top:20px;}
-.popup .knopf{padding:14px 24px;font-size:15.5px;}
-.popup .zu{position:absolute;top:12px;right:12px;width:38px;height:38px;border:0;border-radius:50%;
-  background:rgba(28,23,19,.62);color:#fff;font-size:22px;line-height:1;cursor:pointer;}
-.popup .zu:hover{background:var(--dunkel);}
-@media (max-width:560px){ .popup .inh{padding:22px 22px 26px;} .popup h2{font-size:25px;} }
 </style>
 </head>
 <body>
@@ -464,13 +442,17 @@ header.hero .bildband{margin:48px 0 0;box-shadow:0 14px 40px rgba(0,0,0,.45);}
       <div class="stufe"><div class="nr">1</div><div class="inhalt">
         <h3>Einführung</h3></div></div>
       <div class="stufe"><div class="nr">2</div><div class="inhalt">
-        <h3>Das gebrochene Wort</h3></div></div>
+        <h3>Das gebrochene Wort</h3>
+        <p>Ein Begriff aus der chassidischen Lehre: Ein Wort hat nicht nur eine Bedeutung. Es lässt sich in Teile zerlegen, die verborgene Ebenen offenbaren.</p></div></div>
       <div class="stufe"><div class="nr">3</div><div class="inhalt">
-        <h3>Prinzip 1:4</h3></div></div>
+        <h3>Prinzip 1:4</h3>
+        <p>Ein roter Faden durch Bibel und Leben, den ich das 1-4-Prinzip nenne: Die 1 steht für den verborgenen Ursprung, die 4 für die sichtbare, messbare Welt. Dieses Verhältnis ist im Hebräischen selbst eingeschrieben.</p></div></div>
       <div class="stufe"><div class="nr">4</div><div class="inhalt">
-        <h3>Das PaRDeS-Prinzip</h3></div></div>
+        <h3>Das PaRDeS-Prinzip</h3>
+        <p>PaRDeS (<span class="hebr" lang="he" dir="rtl">פַּרְדֵּס</span>) bedeutet auf Hebräisch „Obstgarten“. In der jüdischen Schriftauslegung steht das Wort zugleich für vier Zugänge zur Tora.</p></div></div>
       <div class="stufe"><div class="nr">5</div><div class="inhalt">
-        <h3>Die Buchstaben des Lichts</h3></div></div>
+        <h3>Die Buchstaben des Lichts</h3>
+        <p>Das biblische Hebräisch heißt Laschon HaKodesch, die heilige Sprache. Nach jüdischer Überlieferung hat G-tt selbst ihre Buchstaben geformt und gestaltet.</p></div></div>
       <div class="stufe"><div class="nr">6–10</div><div class="inhalt">
         <h3>Beispiele anhand der Tora</h3>
         <p>Fünf Lektionen, in denen wir das Gelernte an Texten der Tora anwenden.</p></div></div>
@@ -548,44 +530,5 @@ header.hero .bildband{margin:48px 0 0;box-shadow:0 14px 40px rgba(0,0,0,.45);}
   </div>
 </footer>
 
-
-<!-- ================= POPUP KURS ================= -->
-<div class="popup" id="popup" role="dialog" aria-modal="true" aria-labelledby="popup-titel" aria-hidden="true">
-  <div class="box">
-    <button class="zu" type="button" aria-label="Schließen">&times;</button>
-    <img src="bilder/kurs.jpg" alt="Ruhiger Schreibtisch mit hebräischer Bibel">
-    <div class="inh">
-      <div class="marke">Neu · Kurs per Zoom</div>
-      <h2 id="popup-titel">Bibel hebräisch verstehen</h2>
-      <p>Welche Bibelstelle lässt dich nicht los? Einzelunterricht per Zoom, ohne
-        Hebräischkenntnisse. Mit ausführlichem Begleitmaterial, Termine nach Absprache.</p>
-      <p class="preis">49 € je Lektion <span>inkl. MwSt. · 1 Stunde</span></p>
-      <div class="knopfzeile">
-        <a class="knopf" href="#kurs" data-zu>Mehr zum Kurs</a>
-        <a class="knopf hell" href="mailto:m.deck61@icloud.com?subject=Anmeldung%20Kurs%20%E2%80%9EBibel%20hebr%C3%A4isch%20verstehen%E2%80%9C">Anmelden</a>
-      </div>
-    </div>
-  </div>
-</div>
-<script>
-(function(){
-  var p=document.getElementById('popup'); if(!p) return;
-  var last=null;
-  function auf(){ last=document.activeElement; p.classList.add('offen'); p.setAttribute('aria-hidden','false');
-    document.body.style.overflow='hidden'; p.querySelector('.zu').focus(); }
-  function zu(){ p.classList.remove('offen'); p.setAttribute('aria-hidden','true');
-    document.body.style.overflow=''; if(last&&last.focus) last.focus(); }
-  p.querySelector('.zu').addEventListener('click',zu);
-  p.addEventListener('click',function(e){ if(e.target===p) zu(); });
-  p.querySelectorAll('[data-zu]').forEach(function(a){ a.addEventListener('click',zu); });
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&p.classList.contains('offen')) zu(); });
-  // Nur einmal pro Besuch: merkt sich im Browser-Tab, dass es schon gezeigt wurde
-  var schon=false;
-  try{ schon=sessionStorage.getItem('kurs-popup')==='1'; }catch(e){}
-  if(schon) return;
-  try{ sessionStorage.setItem('kurs-popup','1'); }catch(e){}
-  setTimeout(auf,800);
-})();
-</script>
 </body>
 </html>
