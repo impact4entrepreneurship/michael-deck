@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Komm mit deiner Frage – Michael Deck</title>
+<meta name="description" content="Du kennst die Geschichte. Hast du ihr schon deine Frage gestellt? Bibel hebräisch lesen mit Michael Deck.">
+<link rel="icon" href="symbol.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:'Playfair Display';src:url('schriften/playfair.woff2') format('woff2');font-weight:400 900;font-display:swap;}
+@font-face{font-family:'Playfair Display';src:url('schriften/playfair-kursiv.woff2') format('woff2');font-weight:400 900;font-style:italic;font-display:swap;}
+@font-face{font-family:'Inter';src:url('schriften/inter.woff2') format('woff2');font-weight:300 700;font-display:swap;}
+:root{
+  --creme:#F2ECE4; --creme-2:#EFE7DC; --karte:#FFFFFF;
+  --dunkel:#26201B; --akzent:#A07D52; --akzent-hell:#C9A877;
+  --grau:#6B6259; --linie:#E3D9CC;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --hebr:'SBL Hebrew','Times New Roman',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*{transition:none!important;}}
+body{background:var(--creme);color:var(--dunkel);font-family:var(--sans);line-height:1.68;-webkit-font-smoothing:antialiased;}
+.bahn{max-width:1000px;margin:0 auto;padding:0 26px;}
+.eng{max-width:640px;margin:0 auto;padding:0 26px;}
+:focus-visible{outline:3px solid var(--akzent-hell);outline-offset:3px;}
+
+nav{border-bottom:1px solid var(--linie);}
+nav .bahn{display:flex;justify-content:space-between;align-items:center;height:62px;gap:16px;}
+nav a{color:var(--grau);text-decoration:none;font-size:14px;}
+nav a.name{color:var(--dunkel);font-family:var(--serif);font-weight:700;font-size:16px;letter-spacing:1.6px;}
+
+h1,h2,h3{font-family:var(--serif);line-height:1.15;text-wrap:balance;}
+h1{font-size:clamp(42px,8vw,76px);font-weight:800;}
+h2{font-size:clamp(28px,4.6vw,38px);margin-bottom:22px;}
+p{font-size:17.5px;margin-bottom:17px;}
+.knopf{display:inline-block;background:var(--dunkel);color:#F6F1EA;text-decoration:none;border:0;cursor:pointer;
+  border-radius:12px;padding:16px 28px;font:600 16.5px/1.4 var(--sans);transition:transform .15s ease;}
+.knopf:hover{transform:translateY(-2px);}
+
+/* Einstieg */
+header{text-align:center;padding:78px 0 56px;}
+header .frage{font-family:var(--serif);font-style:italic;font-size:clamp(18px,2.6vw,23px);color:var(--grau);
+  margin:20px auto 0;max-width:30ch;line-height:1.5;}
+.bild{max-width:1000px;margin:0 auto;padding:0 26px;}
+.bild img{display:block;width:100%;aspect-ratio:21/10;object-fit:cover;object-position:50% 70%;border-radius:16px;
+  box-shadow:0 18px 44px rgba(38,32,27,.18);}
+
+section{padding:78px 0;}
+
+/* Der eine Satz */
+.satz{background:var(--dunkel);color:#EFE7DC;text-align:center;}
+.satz .stelle{font-size:14px;color:var(--akzent-hell);margin-bottom:26px;}
+.woerter{display:flex;flex-direction:row-reverse;flex-wrap:wrap;justify-content:center;gap:12px;list-style:none;}
+.woerter button{background:transparent;border:1px solid #4A3F34;border-radius:14px;color:#fff;cursor:pointer;
+  padding:14px 20px 12px;min-width:150px;font-family:var(--sans);transition:border-color .2s,background .2s;}
+.woerter button:hover{border-color:var(--akzent-hell);}
+.woerter .he{display:block;font-family:var(--hebr);font-size:clamp(34px,5vw,48px);line-height:1.5;}
+.woerter .de{display:block;font-size:14px;color:#CDC3B6;visibility:hidden;}
+.woerter button[aria-pressed="true"]{background:#332A22;border-color:var(--akzent);}
+.woerter button[aria-pressed="true"] .de{visibility:visible;}
+.satz .hinweis{margin:24px 0 0;font-size:15px;color:#A99D8E;}
+@media (max-width:700px){.woerter{display:grid;grid-template-columns:1fr 1fr;direction:rtl;}.woerter button{width:100%;min-width:0;direction:ltr;padding-inline:8px;}}
+
+/* Beiträge */
+.beitraege{background:var(--creme-2);}
+article{background:var(--karte);border-radius:16px;padding:38px 40px;margin-bottom:24px;
+  box-shadow:0 8px 26px rgba(38,32,27,.07);}
+article h3{font-size:27px;margin-bottom:16px;}
+article .wort{font-family:var(--hebr);font-size:38px;color:var(--akzent);text-align:right;line-height:1.3;margin:0 0 8px;}
+article .offen{font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.45;border-top:1px solid var(--linie);
+  padding-top:20px;margin:24px 0 8px;}
+article a{color:#7D5F39;font-weight:600;font-size:15.5px;}
+@media (max-width:520px){article{padding:28px 22px;}}
+
+/* Der freie Platz */
+.platz label{display:block;font-weight:600;font-size:15px;margin:26px 0 8px;}
+.platz textarea,.platz input{width:100%;font:400 17px/1.6 var(--sans);color:var(--dunkel);background:var(--karte);
+  border:1.5px solid var(--linie);border-radius:12px;padding:14px 16px;}
+.platz textarea{min-height:130px;resize:vertical;}
+.platz .knopf{margin-top:20px;}
+.platz small{display:block;color:var(--grau);font-size:14px;margin-top:14px;}
+
+.schluss{text-align:center;background:var(--creme-2);}
+footer{padding:30px 0;border-top:1px solid var(--linie);font-size:14px;color:var(--grau);text-align:center;}
+footer a{color:var(--grau);}
+</style>
+</head>
+<body>
+
+<nav><div class="bahn">
+  <a class="name" href="index.html">MICHAEL DECK</a>
+  <a href="index.html#kurs">Zum Kurs</a>
+</div></nav>
+
+<header>
+  <div class="eng">
+    <h1>Komm mit deiner Frage</h1>
+    <p class="frage">Du kennst die Geschichte. Hast du ihr schon deine Frage gestellt?</p>
+  </div>
+</header>
+
+<!-- Bildmotiv: später durch das eigene Tischfoto mit freiem Stuhl ersetzen -->
+<div class="bild"><img src="bilder/kurs.jpg" alt="Schreibtisch mit hebräischer Bibel und aufgeschlagenem Buch"></div>
+
+<section>
+  <div class="eng">
+    <p>Vielleicht kennst du die Geschichte von Jakob und Esau seit deiner Kindheit. Zwei Brüder, ein Streit um den Segen, Jahre der Trennung. Als sie sich wiedersehen, läuft Esau Jakob entgegen und umarmt ihn.</p>
+    <p>Lange bin ich über diesen Satz hinweggelesen. Heute bleibe ich gerade dort stehen. Warum ist es Esau, der den ersten Schritt macht?</p>
+  </div>
+</section>
+
+<section class="satz" aria-label="Der Satz im Hebräischen">
+  <div class="bahn">
+    <p class="stelle">1. Mose 33,4</p>
+    <ul class="woerter">
+      <li><button type="button" aria-pressed="false"><span class="he" lang="he">וַיָּרָץ</span><span class="de">und er lief</span></button></li>
+      <li><button type="button" aria-pressed="false"><span class="he" lang="he">עֵשָׂו</span><span class="de">Esau</span></button></li>
+      <li><button type="button" aria-pressed="false"><span class="he" lang="he">לִקְרָאתוֹ</span><span class="de">ihm entgegen</span></button></li>
+      <li><button type="button" aria-pressed="false"><span class="he" lang="he">וַיְחַבְּקֵהוּ</span><span class="de">und umarmte ihn</span></button></li>
+    </ul>
+    <p class="hinweis">Tippe ein Wort an. Hebräisch liest man von rechts nach links.</p>
+  </div>
+</section>
+
+<section>
+  <div class="eng">
+    <p>Bei meinem Lehrer Yuval Lapide habe ich gelernt, solchen Fragen Zeit zu geben. Gemeinsam schauen wir hin, wo ich früher schnell weitergelesen hätte. Seitdem lese ich die Bibel anders. Ich höre genauer auf die hebräischen Worte und lasse mich von jüdischen Auslegungen fragen, wie ich zu meiner eigenen Lesart gekommen bin.</p>
+    <p>Diese Erfahrung möchte ich mit dir teilen. Im Kurs „Bibel hebräisch verstehen“ lesen wir gemeinsam ausgewählte Bibelstellen. Ich zeige dir, was im Hebräischen auffällt, und du kannst sagen, was du darin hörst und was dir Mühe macht. Du kannst mitlesen, auch wenn du noch kein Hebräisch gelernt hast.</p>
+    <p style="margin-top:30px;"><a class="knopf" href="index.html#kurs">Zum Kurs „Bibel hebräisch verstehen“</a></p>
+  </div>
+</section>
+
+<section class="beitraege">
+  <div class="eng">
+    <article>
+      <h3>Warum läuft Esau?</h3>
+      <p>Jakob hat Angst vor dem Wiedersehen. Esau läuft ihm entgegen und umarmt ihn. Ich habe die Geschichte oft gelesen, ohne mich zu fragen, warum ausgerechnet Esau die Nähe sucht. Wenn wir bei diesem einen Satz bleiben, bekommt der Bruder, den viele von uns vor allem aus der Geschichte um den Segen kennen, ein anderes Gesicht.</p>
+      <p class="offen">Welche biblische Figur würdest du gern noch einmal kennenlernen?</p>
+      <a href="#platz">Antworten</a>
+    </article>
+
+    <article>
+      <p class="wort" lang="he" dir="rtl">אַיֶּכָּה</p>
+      <h3>Die Frage, die ich überlesen habe</h3>
+      <p>Als Gott Adam im Garten fragt: „Wo bist du?“, habe ich lange vor allem an sein Versteck gedacht. Heute höre ich in dieser Frage auch etwas, das mich selbst angeht. Wo stehe ich gerade? Was fällt mir schwer, vor Gott auszusprechen?</p>
+      <p>So möchte ich mit dir Bibel lesen. Wir bleiben bei einem Satz, schauen ins Hebräische und nehmen uns Zeit für das, was die Frage in uns auslöst.</p>
+      <p class="offen">Welcher Satz aus der Bibel geht dir nach?</p>
+      <a href="#platz">Antworten</a>
+    </article>
+
+    <article>
+      <h3>Ein Platz für deine Frage</h3>
+      <p>Vielleicht gibt es eine Bibelstelle, die du gern einmal mit anderen lesen würdest. Weil sie dich tröstet. Weil sie dich ärgert. Oder weil du seit Jahren wissen willst, was sie eigentlich sagt.</p>
+      <p>Genau damit kannst du kommen. Bei „Bibel hebräisch verstehen“ lesen wir gemeinsam, schauen auf die hebräischen Worte und hören, welche Fragen die jüdische Auslegung an den Text stellt. Am Tisch ist ein Platz für deine.</p>
+      <a href="index.html#kurs">Zum Kurs auf michaeldeck.de</a>
+    </article>
+  </div>
+</section>
+
+<section class="platz" id="platz">
+  <div class="eng">
+    <h2>Welche Bibelstelle würdest du gern noch einmal lesen?</h2>
+    <p>Am Tisch ist noch ein Platz frei. Schreib mir, was du mitbringst.</p>
+    <form id="formular">
+      <label for="stelle">Deine Bibelstelle</label>
+      <input id="stelle" type="text" placeholder="zum Beispiel 1. Mose 33,4">
+      <label for="anliegen">Deine Frage dazu</label>
+      <textarea id="anliegen" placeholder="Das verstehe ich anders … / Damit ringe ich bis heute …"></textarea>
+      <button class="knopf" type="submit">E-Mail vorbereiten</button>
+      <small>Es öffnet sich dein E-Mail-Programm. Gesendet wird erst, wenn du dort auf „Senden“ klickst. Auf dieser Seite wird nichts gespeichert.<br>
+        Falls sich nichts öffnet, schreib an m.deck61@icloud.com.</small>
+    </form>
+  </div>
+</section>
+
+<footer><div class="bahn">
+  Michael Deck · <a href="index.html">Startseite</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a>
+</div></footer>
+
+<script>
+document.querySelectorAll('.woerter button').forEach(function(b){
+  b.addEventListener('click',function(){
+    b.setAttribute('aria-pressed', b.getAttribute('aria-pressed')==='true' ? 'false' : 'true');
+  });
+});
+document.getElementById('formular').addEventListener('submit',function(e){
+  e.preventDefault();
+  var stelle=document.getElementById('stelle').value.trim();
+  var frage=document.getElementById('anliegen').value.trim();
+  var text='Meine Bibelstelle: '+stelle+'\n\nMeine Frage:\n'+frage+'\n';
+  location.href='mailto:m.deck61@icloud.com?subject='+encodeURIComponent('Meine Frage an die Bibel')+'&body='+encodeURIComponent(text);
+});
+</script>
+</body>
+</html>
